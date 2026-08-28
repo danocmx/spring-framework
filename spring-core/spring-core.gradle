@@ -79,7 +79,12 @@ dependencies {
 	api("org.jspecify:jspecify")
 	compileOnly("com.google.code.findbugs:jsr305")
 	compileOnly("io.projectreactor.tools:blockhound")
-	compileOnly("org.graalvm.sdk:graal-sdk")
+	if (project.hasProperty("localNativeImageJar")) {
+		compileOnly(files(project.property("localNativeImageJar")))
+	}
+	else {
+		compileOnly("org.graalvm.sdk:graal-sdk")
+	}
 	optional("io.micrometer:context-propagation")
 	optional("io.netty:netty-buffer")
 	optional("io.projectreactor:reactor-core")

@@ -54,11 +54,10 @@ class PreComputeFieldFeature implements Feature {
 
 	@Override
 	public void beforeAnalysis(BeforeAnalysisAccess access) {
-		access.registerSubtypeReachabilityHandler(this::iterateFields, Object.class);
+		access.registerBeforeFieldValueAccessHandler(this::iterateFields, Object.class);
 	}
 
-	// This method is invoked for every type that is reachable.
-	private void iterateFields(DuringAnalysisAccess access, Class<?> subtype) {
+	private void iterateFields(BeforeFieldValueAccess access, Class<?> subtype) {
 		try {
 			for (Field field : subtype.getDeclaredFields()) {
 				int modifiers = field.getModifiers();
